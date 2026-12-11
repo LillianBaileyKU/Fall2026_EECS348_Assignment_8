@@ -89,7 +89,7 @@ private:
     unique_ptr<Connection> connection;
 
     void printResultSet(ResultSet* result) {
-        unique_ptr<ResultSetMetaData> metadata(result->getMetaData());
+        ResultSetMetaData* metadata = result->getMetaData();
         unsigned int columnCount = metadata->getColumnCount();
         vector<string> headings;
         vector<size_t> widths;
